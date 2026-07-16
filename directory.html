@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools Directory - AI Tools Hub</title>
+  <style>
+    :root {
+      --navy: #0A0E27;
+      --navy-deep: #040714;
+      --teal: #00F5FF;
+      --teal-deep: #00C9D4;
+      --paper: #F8F6FF;
+      --paper-warm: #F0EBFF;
+      --ink: #0D0D0D;
+      --ink-soft: #4A4A6A;
+      --coral: #FF5400;
+      --line: #E8E0FF;
+      --white: #FFFFFF;
+      --accent-pink: #FF006E;
+      --accent-yellow: #FFD60A;
+      --accent-lime: #B6FF00;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .serif {
+      font-family: 'Fraunces', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .logo .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal-deep);
+    }
+
+    .nav-links a.active {
+      color: var(--teal-deep);
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-pink);
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: var(--navy-deep);
+    }
+
+
+    .page-head {
+      padding: 56px 0 40px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0A0E27 0%, #2D0A4E 60%, #0A0E27 100%);
+      color: var(--white);
+    }
+
+    .page-head::before {
+      content: "";
+      position: absolute;
+      top: -140px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(0, 245, 255, 0.35) 0%, rgba(0, 245, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .page-head .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #9FB0D8;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--teal);
+    }
+
+    .page-head h1 {
+      font-size: 38px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      font-size: 16px;
+      color: #C9CCE8;
+      max-width: 560px;
+    }
+
+
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      position: sticky;
+      top: 65px;
+      z-index: 40;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: .15s ease;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      border-color: var(--teal);
+      color: var(--teal-deep);
+    }
+
+    .chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .chip.active.price-chip {
+      background: var(--accent-pink);
+      border-color: var(--accent-pink);
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--line);
+      margin: 0 6px;
+    }
+
+    .result-count {
+      margin-left: auto;
+      font-size: 14px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .result-count strong {
+      color: var(--navy);
+    }
+
+
+    .directory {
+      padding: 48px 0 90px;
+    }
+
+    .cat-section {
+      margin-bottom: 52px;
+    }
+
+    .cat-section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .cat-section-head h2 {
+      font-size: 24px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .cat-section-head .count {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 600;
+      background: var(--paper-warm);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tool-card {
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.06) 0%, rgba(255, 0, 110, 0.04) 100%);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: .18s ease;
+      scroll-margin-top: 160px;
+    }
+
+    .tool-card:hover {
+      box-shadow: 0 20px 40px -12px rgba(0, 217, 255, 0.25);
+      border-color: var(--teal);
+      transform: translateY(-3px);
+    }
+
+    .tool-card.spotlight {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 4px rgba(255, 0, 110, 0.15), 0 20px 40px -12px rgba(255, 0, 110, 0.3);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .tool-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    .price-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .price-badge.free {
+      background: rgba(182, 255, 0, 0.25);
+      color: #5c8a00;
+    }
+
+    .price-badge.freemium {
+      background: rgba(0, 245, 255, 0.16);
+      color: #0099A3;
+    }
+
+    .price-badge.paid {
+      background: rgba(255, 84, 0, 0.14);
+      color: #CC4400;
+    }
+
+    .tool-card h3 {
+      font-size: 18px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .tool-card .tool-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      flex-grow: 1;
+    }
+
+    .tool-best {
+      font-size: 12.5px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .tool-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .visit-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--navy);
+      padding: 8px 14px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .visit-link:hover {
+      background: var(--accent-pink);
+    }
+
+    .beginner-tag {
+      font-size: 12px;
+      color: var(--teal-deep);
+      font-weight: 600;
+    }
+
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--ink-soft);
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    .empty-state h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      padding: 50px 0 36px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-top: 1px solid var(--line);
+      padding-top: 36px;
+    }
+
+    .footer-note {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      max-width: 380px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    @media (max-width:900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .tool-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .filter-bar {
+        position: static;
+      }
+
+      .result-count {
+        width: 100%;
+        margin-left: 0;
+        order: 99;
+      }
+    }
+
+    @media (max-width:600px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-head h1 {
+        font-size: 28px;
+      }
+
+      .footer-grid {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html" class="logo"><span class="dot"></span>AI Tools Hub</a>
+      <div class="nav-links">
+        <a href="what-is-ai.html">What is AI?</a>
+        <a href="directory.html" class="active">Tools Directory</a>
+        <a href="guide.html">Which Tool Should I Use?</a>
+        <a href="About.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Tools Directory</div>
+      <h1>Every tool, sorted by what it's actually good at.</h1>
+      <p>Filter by category or by price to find the tool that fits your task — no subscriptions required to get started.
+      </p>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <div class="wrap">
+      <div class="filter-row">
+        <span class="filter-label">Category</span>
+        <button class="chip active" data-filter-cat="all">All</button>
+        <button class="chip" data-filter-cat="chatbots">Chatbots</button>
+        <button class="chip" data-filter-cat="research">Research &amp; Study</button>
+        <button class="chip" data-filter-cat="writing">Writing</button>
+        <button class="chip" data-filter-cat="coding">Coding</button>
+        <button class="chip" data-filter-cat="builders">Website Builders</button>
+        <button class="chip" data-filter-cat="design">Design &amp; Slides</button>
+      </div>
+      <div class="filter-row" style="margin-top:12px;">
+        <span class="filter-label">Price</span>
+        <button class="chip price-chip active" data-filter-price="all">All</button>
+        <button class="chip price-chip" data-filter-price="free">Free</button>
+        <button class="chip price-chip" data-filter-price="freemium">Free + Paid</button>
+        <span class="result-count"><strong id="resultNum">42</strong> tools shown</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="directory">
+    <div class="wrap" id="directoryWrap">
+
+      <div class="cat-section" data-cat="chatbots">
+        <div class="cat-section-head">
+          <h2>Chatbots &amp; Assistants</h2><span class="count">9 tools</span>
+        </div>
+        <div class="tool-grid">
+
+          <div class="tool-card" data-price="freemium" id="tool-chatgpt">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>ChatGPT</h3>
+            <p class="tool-desc">The most widely used AI assistant. Good for everyday Q&amp;A, brainstorming, and
+              general writing help.</p>
+            <span class="tool-best">Best for: general Q&amp;A &amp; writing</span>
+            <div class="tool-actions">
+              <a href="https://chat.openai.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-claude">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Claude</h3>
+            <p class="tool-desc">Known for natural, human-like writing and strong handling of long documents and essays.
+            </p>
+            <span class="tool-best">Best for: long essays &amp; editing</span>
+            <div class="tool-actions">
+              <a href="https://claude.ai" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-gemini">
+            <div class="tool-top">
+              <div class="tool-mark">G</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Gemini</h3>
+            <p class="tool-desc">Built into Google's apps — handy if you already live in Docs, Gmail, and Drive.</p>
+            <span class="tool-best">Best for: Google Workspace tasks</span>
+            <div class="tool-actions">
+              <a href="https://gemini.google.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-copilot">
+            <div class="tool-top">
+              <div class="tool-mark">M</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Microsoft Copilot</h3>
+            <p class="tool-desc">An ambient assistant baked into Windows, Edge, and Office apps for quick everyday help.
+            </p>
+            <span class="tool-best">Best for: quick help inside Office</span>
+            <div class="tool-actions">
+              <a href="https://copilot.microsoft.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-meta-ai">
+            <div class="tool-top">
+              <div class="tool-mark">M</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Meta AI</h3>
+            <p class="tool-desc">Free assistant built into WhatsApp, Instagram, and Facebook — handy for quick questions
+              on the go.</p>
+            <span class="tool-best">Best for: quick chat on social apps</span>
+            <div class="tool-actions">
+              <a href="https://meta.ai" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-deepseek">
+            <div class="tool-top">
+              <div class="tool-mark">D</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>DeepSeek</h3>
+            <p class="tool-desc">A capable free chatbot that's especially strong at step-by-step reasoning and maths
+              problems.</p>
+            <span class="tool-best">Best for: maths &amp; logic problems</span>
+            <div class="tool-actions">
+              <a href="https://chat.deepseek.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-mistral">
+            <div class="tool-top">
+              <div class="tool-mark">M</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Mistral (Le Chat)</h3>
+            <p class="tool-desc">A fast, completely free AI chatbot from Europe — good for general questions and text
+              tasks with no usage limits.</p>
+            <span class="tool-best">Best for: fast free everyday chat</span>
+            <div class="tool-actions">
+              <a href="https://chat.mistral.ai" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-huggingchat">
+            <div class="tool-top">
+              <div class="tool-mark">H</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>HuggingChat</h3>
+            <p class="tool-desc">Completely free, open-source chatbot — no account required, no limits, runs on powerful
+              open models.</p>
+            <span class="tool-best">Best for: unlimited free chat, no sign-up</span>
+            <div class="tool-actions">
+              <a href="https://huggingface.co/chat" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-grok">
+            <div class="tool-top">
+              <div class="tool-mark">G</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Grok</h3>
+            <p class="tool-desc">xAI's free chatbot — has access to real-time information from X (Twitter), good for
+              current news and events.</p>
+            <span class="tool-best">Best for: real-time news &amp; current events</span>
+            <div class="tool-actions">
+              <a href="https://grok.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cat-section" data-cat="research">
+        <div class="cat-section-head">
+          <h2>Research &amp; Study</h2><span class="count">6 tools</span>
+        </div>
+        <div class="tool-grid">
+
+          <div class="tool-card" data-price="freemium" id="tool-perplexity">
+            <div class="tool-top">
+              <div class="tool-mark">P</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Perplexity</h3>
+            <p class="tool-desc">Answers research questions with real linked sources, instead of just plain text.</p>
+            <span class="tool-best">Best for: cited research answers</span>
+            <div class="tool-actions">
+              <a href="https://perplexity.ai" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-notebooklm">
+            <div class="tool-top">
+              <div class="tool-mark">N</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>NotebookLM</h3>
+            <p class="tool-desc">Turns your own notes or PDFs into a study assistant that only answers from your
+              material.</p>
+            <span class="tool-best">Best for: studying your own notes</span>
+            <div class="tool-actions">
+              <a href="https://notebooklm.google.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-chatpdf">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>ChatPDF</h3>
+            <p class="tool-desc">A simple, single-purpose tool for asking questions directly about one PDF.</p>
+            <span class="tool-best">Best for: quick PDF Q&amp;A</span>
+            <div class="tool-actions">
+              <a href="https://chatpdf.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-consensus">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Consensus</h3>
+            <p class="tool-desc">Searches real academic papers and summarises findings — useful when a teacher wants
+              real citations.</p>
+            <span class="tool-best">Best for: academic paper research</span>
+            <div class="tool-actions">
+              <a href="https://consensus.app" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">Some research skills helpful</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-quizlet">
+            <div class="tool-top">
+              <div class="tool-mark">Q</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Quizlet AI</h3>
+            <p class="tool-desc">Turns notes into flashcards and practice quizzes automatically — built for exam
+              revision.</p>
+            <span class="tool-best">Best for: flashcards &amp; revision</span>
+            <div class="tool-actions">
+              <a href="https://quizlet.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-elicit">
+            <div class="tool-top">
+              <div class="tool-mark">E</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Elicit</h3>
+            <p class="tool-desc">Searches academic papers and summarises findings in plain language — great for
+              assignments needing real sources.</p>
+            <span class="tool-best">Best for: free academic research</span>
+            <div class="tool-actions">
+              <a href="https://elicit.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cat-section" data-cat="writing">
+        <div class="cat-section-head">
+          <h2>Writing &amp; Editing</h2><span class="count">5 tools</span>
+        </div>
+        <div class="tool-grid">
+
+          <div class="tool-card" data-price="freemium" id="tool-grammarly">
+            <div class="tool-top">
+              <div class="tool-mark">G</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Grammarly</h3>
+            <p class="tool-desc">Checks grammar, clarity, and tone without rewriting your work for you — builds good
+              habits.</p>
+            <span class="tool-best">Best for: grammar &amp; tone checks</span>
+            <div class="tool-actions">
+              <a href="https://grammarly.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-quillbot">
+            <div class="tool-top">
+              <div class="tool-mark">Q</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>QuillBot</h3>
+            <p class="tool-desc">Paraphrases and summarises long, dense paragraphs into simpler language.</p>
+            <span class="tool-best">Best for: paraphrasing &amp; summarising</span>
+            <div class="tool-actions">
+              <a href="https://quillbot.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-hemingway">
+            <div class="tool-top">
+              <div class="tool-mark">H</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Hemingway Editor</h3>
+            <p class="tool-desc">Highlights overly complex sentences and suggests simpler ways to say the same thing.
+            </p>
+            <span class="tool-best">Best for: simplifying complex writing</span>
+            <div class="tool-actions">
+              <a href="https://hemingwayapp.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-wordtune">
+            <div class="tool-top">
+              <div class="tool-mark">W</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Wordtune</h3>
+            <p class="tool-desc">Rewrites a sentence in a few different tones so you can pick the one that fits best.
+            </p>
+            <span class="tool-best">Best for: adjusting tone &amp; phrasing</span>
+            <div class="tool-actions">
+              <a href="https://wordtune.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-languagetool">
+            <div class="tool-top">
+              <div class="tool-mark">L</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>LanguageTool</h3>
+            <p class="tool-desc">Open-source grammar and spell checker that works in 30+ languages — completely free, no
+              account needed.</p>
+            <span class="tool-best">Best for: free grammar checking in any language</span>
+            <div class="tool-actions">
+              <a href="https://languagetool.org" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cat-section" data-cat="coding">
+        <div class="cat-section-head">
+          <h2>Coding</h2><span class="count">7 tools</span>
+        </div>
+        <div class="tool-grid">
+
+          <div class="tool-card" data-price="freemium" id="tool-copilot-code">
+            <div class="tool-top">
+              <div class="tool-mark">G</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>GitHub Copilot</h3>
+            <p class="tool-desc">Industry-standard code completion inside editors like VS Code. Free tier available for
+              students.</p>
+            <span class="tool-best">Best for: code completion</span>
+            <div class="tool-actions">
+              <a href="https://github.com/features/copilot" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-claude-code">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Claude / ChatGPT</h3>
+            <p class="tool-desc">Good for beginners who want their code explained step by step, not just generated.</p>
+            <span class="tool-best">Best for: learning to code</span>
+            <div class="tool-actions">
+              <a href="https://claude.ai" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-v0">
+            <div class="tool-top">
+              <div class="tool-mark">V</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>v0 by Vercel</h3>
+            <p class="tool-desc">Turns a text prompt into working front-end code and UI — popular for learning
+              AI-assisted dev.</p>
+            <span class="tool-best">Best for: prompt-to-UI code</span>
+            <div class="tool-actions">
+              <a href="https://v0.dev" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">Some coding helpful</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-replit">
+            <div class="tool-top">
+              <div class="tool-mark">R</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Replit AI</h3>
+            <p class="tool-desc">A free in-browser coding environment with a built-in AI helper — nothing to install.
+            </p>
+            <span class="tool-best">Best for: coding without setup hassle</span>
+            <div class="tool-actions">
+              <a href="https://replit.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-cursor">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Cursor</h3>
+            <p class="tool-desc">A code editor built around AI from the ground up — good once you're comfortable with
+              the basics.</p>
+            <span class="tool-best">Best for: AI-assisted full projects</span>
+            <div class="tool-actions">
+              <a href="https://cursor.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">Some coding helpful</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-gemini-code">
+            <div class="tool-top">
+              <div class="tool-mark">G</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Gemini Code Assist</h3>
+            <p class="tool-desc">Google's coding assistant — completely free with 180,000 code completions per month.
+              Works inside VS Code.</p>
+            <span class="tool-best">Best for: code completion in VS Code</span>
+            <div class="tool-actions">
+              <a href="https://codeassist.google" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-codeium">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Codeium</h3>
+            <p class="tool-desc">Unlimited free code completions with no message caps and no credit card required —
+              works across many editors.</p>
+            <span class="tool-best">Best for: unlimited free code suggestions</span>
+            <div class="tool-actions">
+              <a href="https://codeium.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cat-section" data-cat="builders">
+        <div class="cat-section-head">
+          <h2>Website Builders</h2><span class="count">9 tools</span>
+        </div>
+        <div class="tool-grid">
+
+          <div class="tool-card" data-price="freemium" id="tool-wix">
+            <div class="tool-top">
+              <div class="tool-mark">W</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Wix AI</h3>
+            <p class="tool-desc">Generates a full draft site — portfolio or business — from a short prompt, then lets
+              you keep editing by chatting.</p>
+            <span class="tool-best">Best for: full sites from one prompt</span>
+            <div class="tool-actions">
+              <a href="https://wix.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-framer">
+            <div class="tool-top">
+              <div class="tool-mark">F</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Framer</h3>
+            <p class="tool-desc">Strong visual design defaults — great for polished landing pages and portfolios.</p>
+            <span class="tool-best">Best for: design-focused sites</span>
+            <div class="tool-actions">
+              <a href="https://framer.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-gamma">
+            <div class="tool-top">
+              <div class="tool-mark">G</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Gamma</h3>
+            <p class="tool-desc">One tool, three formats — generates websites, slide decks, and documents all from a
+              single prompt.</p>
+            <span class="tool-best">Best for: sites, decks &amp; docs in one</span>
+            <div class="tool-actions">
+              <a href="https://gamma.app" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="paid" id="tool-durable">
+            <div class="tool-top">
+              <div class="tool-mark">D</div><span class="price-badge paid">Paid (free trial)</span>
+            </div>
+            <h3>Durable</h3>
+            <p class="tool-desc">Extremely fast one-page business sites — a good example of speed-first AI building,
+              with limited customisation.</p>
+            <span class="tool-best">Best for: quick one-page sites</span>
+            <div class="tool-actions">
+              <a href="https://durable.co" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-lovable">
+            <div class="tool-top">
+              <div class="tool-mark">L</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Lovable</h3>
+            <p class="tool-desc">Describe an app or site idea in plain language and get real, working code you can keep
+              editing.</p>
+            <span class="tool-best">Best for: functional web apps from a prompt</span>
+            <div class="tool-actions">
+              <a href="https://lovable.dev" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-bolt">
+            <div class="tool-top">
+              <div class="tool-mark">B</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Bolt.new</h3>
+            <p class="tool-desc">Builds and runs a working website right in your browser from a single prompt — great
+              for fast prototypes.</p>
+            <span class="tool-best">Best for: fast in-browser prototypes</span>
+            <div class="tool-actions">
+              <a href="https://bolt.new" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-jotform">
+            <div class="tool-top">
+              <div class="tool-mark">J</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Jotform AI Website Builder</h3>
+            <p class="tool-desc">Describe your site and it generates a full mobile-optimized layout instantly — publish
+              for free, no credit card needed.</p>
+            <span class="tool-best">Best for: free instant site from a prompt</span>
+            <div class="tool-actions">
+              <a href="https://jotform.com/ai/website-builder" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-webador">
+            <div class="tool-top">
+              <div class="tool-mark">W</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Webador</h3>
+            <p class="tool-desc">Completely free AI website builder with unlimited storage — builds your first draft in
+              60 seconds, no coding required.</p>
+            <span class="tool-best">Best for: free site with unlimited storage</span>
+            <div class="tool-actions">
+              <a href="https://webador.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-site123">
+            <div class="tool-top">
+              <div class="tool-mark">S</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>SITE123</h3>
+            <p class="tool-desc">One of the simplest free AI website builders for absolute beginners — guided setup,
+              publish a site for free in minutes.</p>
+            <span class="tool-best">Best for: simplest free site for beginners</span>
+            <div class="tool-actions">
+              <a href="https://site123.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cat-section" data-cat="design">
+        <div class="cat-section-head">
+          <h2>Design &amp; Slides</h2><span class="count">6 tools</span>
+        </div>
+        <div class="tool-grid">
+
+          <div class="tool-card" data-price="freemium" id="tool-canva">
+            <div class="tool-top">
+              <div class="tool-mark">C</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Canva AI (Magic Studio)</h3>
+            <p class="tool-desc">Beginner-friendly drag-and-drop design with AI shortcuts for posters, decks, and social
+              posts.</p>
+            <span class="tool-best">Best for: posters &amp; social design</span>
+            <div class="tool-actions">
+              <a href="https://canva.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-gamma-design">
+            <div class="tool-top">
+              <div class="tool-mark">G</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Gamma (Slides)</h3>
+            <p class="tool-desc">Turns a rough outline or prompt into a presentable slide deck in minutes.</p>
+            <span class="tool-best">Best for: quick slide decks</span>
+            <div class="tool-actions">
+              <a href="https://gamma.app" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="freemium" id="tool-leonardo">
+            <div class="tool-top">
+              <div class="tool-mark">L</div><span class="price-badge freemium">Free + Paid</span>
+            </div>
+            <h3>Leonardo AI</h3>
+            <p class="tool-desc">Generates original images from a text prompt — useful for project covers and
+              illustrations.</p>
+            <span class="tool-best">Best for: AI image generation</span>
+            <div class="tool-actions">
+              <a href="https://leonardo.ai" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-removebg">
+            <div class="tool-top">
+              <div class="tool-mark">R</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>remove.bg</h3>
+            <p class="tool-desc">Removes the background from any photo in one click — handy for posters and
+              presentations.</p>
+            <span class="tool-best">Best for: quick background removal</span>
+            <div class="tool-actions">
+              <a href="https://remove.bg" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-ms-designer">
+            <div class="tool-top">
+              <div class="tool-mark">M</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Microsoft Designer</h3>
+            <p class="tool-desc">Completely free AI design tool from Microsoft — creates posters, social posts, and
+              presentations from a text prompt.</p>
+            <span class="tool-best">Best for: free AI poster &amp; social design</span>
+            <div class="tool-actions">
+              <a href="https://designer.microsoft.com" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+          <div class="tool-card" data-price="free" id="tool-ideogram">
+            <div class="tool-top">
+              <div class="tool-mark">I</div><span class="price-badge free">Free</span>
+            </div>
+            <h3>Ideogram</h3>
+            <p class="tool-desc">Free AI image generator that's especially good at text inside images — great for
+              posters and thumbnails.</p>
+            <span class="tool-best">Best for: free images with text/logos</span>
+            <div class="tool-actions">
+              <a href="https://ideogram.ai" target="_blank" class="visit-link">Visit →</a>
+              <span class="beginner-tag">✓ Beginner friendly</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <h3>No tools match these filters</h3>
+        <p>Try a different category or price filter.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:10px;"><span class="dot"></span>AI Tools Hub</div>
+          <p class="footer-note">An internship project built to help students and beginners find the right free AI tool
+            for their task — without the jargon.</p>
+        </div>
+        <div class="footer-links">
+          <a href="what-is-ai.html">What is AI?</a>
+          <a href="directory.html">Directory</a>
+          <a href="guide.html">Guide</a>
+          <a href="about.html">About</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>const catSections = document.querySelectorAll('.cat-section');
+    const catChips = document.querySelectorAll('[data-filter-cat]');
+    const priceChips = document.querySelectorAll('[data-filter-price]');
+    const resultNum = document.getElementById('resultNum');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeCat = 'all';
+    let activePrice = 'all';
+
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cat')) activeCat = params.get('cat');
+    if (params.get('price')) activePrice = params.get('price');
+
+    function syncChipUI() {
+      catChips.forEach(c => c.classList.toggle('active', c.dataset.filterCat === activeCat));
+      priceChips.forEach(c => c.classList.toggle('active', c.dataset.filterPrice === activePrice));
+    }
+
+    function applyFilters() {
+      let visibleCount = 0;
+      catSections.forEach(section => {
+        const matchesCat = activeCat === 'all' || section.dataset.cat === activeCat;
+        let sectionVisible = 0;
+        section.querySelectorAll('.tool-card').forEach(card => {
+          const matchesPrice = activePrice === 'all' || card.dataset.price === activePrice;
+          const show = matchesCat && matchesPrice;
+          card.style.display = show ? '' : 'none';
+          if (show) { visibleCount++; sectionVisible++; }
+        });
+        section.style.display = sectionVisible > 0 ? '' : 'none';
+        const countEl = section.querySelector('.count');
+        if (countEl) countEl.textContent = sectionVisible + (sectionVisible === 1 ? ' tool' : ' tools');
+      });
+      resultNum.textContent = visibleCount;
+      emptyState.classList.toggle('show', visibleCount === 0);
+    }
+
+    catChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        activeCat = chip.dataset.filterCat;
+        syncChipUI();
+        applyFilters();
+      });
+    });
+    priceChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        activePrice = chip.dataset.filterPrice;
+        syncChipUI();
+        applyFilters();
+      });
+    });
+
+
+    const toolParam = params.get('tool');
+    if (toolParam) {
+      const el = document.getElementById('tool-' + toolParam);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('spotlight');
+        }, 300);
+      }
+    }
+
+    syncChipUI();
+    applyFilters(); </script>
+
+</body>
+
+</html>

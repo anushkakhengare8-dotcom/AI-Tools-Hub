@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AI Tools Hub</title>
+    <style>
+        :root {
+            --navy: #0A0E27;
+            --navy-deep: #040714;
+            --teal: #00F5FF;
+            --teal-deep: #00C9D4;
+            --paper: #F8F6FF;
+            --paper-warm: #F0EBFF;
+            --ink: #0D0D0D;
+            --ink-soft: #4A4A6A;
+            --coral: #FF5400;
+            --line: #E8E0FF;
+            --white: #FFFFFF;
+            --accent-pink: #FF006E;
+            --accent-yellow: #FFD60A;
+            --accent-lime: #B6FF00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fraunces', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .wrap {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(247, 245, 240, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: var(--navy);
+        }
+
+        .logo .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .nav-links a:hover {
+            color: var(--teal-deep);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-pink);
+            border-bottom: 2px solid var(--accent-pink);
+            padding-bottom: 2px;
+        }
+
+        .page-head {
+            padding: 64px 0 48px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0A0E27 0%, #2D0A4E 60%, #0A0E27 100%);
+            color: var(--white);
+        }
+
+        .page-head::before {
+            content: "";
+            position: absolute;
+            top: -140px;
+            right: -160px;
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.28) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-head .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 880px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #9FB0D8;
+            margin-bottom: 14px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--teal);
+        }
+
+        .page-head h1 {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .page-head p {
+            font-size: 17px;
+            color: #C9CCE8;
+            max-width: 600px;
+        }
+
+        .content {
+            padding: 56px 0 90px;
+        }
+
+        .content h2 {
+            font-size: 25px;
+            color: var(--navy);
+            font-weight: 600;
+            margin: 44px 0 14px;
+        }
+
+        .content h2:first-child {
+            margin-top: 0;
+        }
+
+        .content p {
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 16px;
+            max-width: 720px;
+        }
+
+        .creator-card {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 26px;
+            margin-top: 24px;
+        }
+
+        .creator-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--teal), var(--accent-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 26px;
+            color: var(--white);
+        }
+
+        .creator-card h3 {
+            font-size: 18px;
+            color: var(--navy);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .creator-card p {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+            margin-bottom: 0;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .value-card {
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .value-card:hover {
+            border-color: var(--teal);
+        }
+
+        .value-card .label {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--accent-pink);
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .value-card .desc {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+        }
+
+        .cta-band {
+            background: var(--white);
+            border: 2px solid var(--teal);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 48px;
+            text-align: center;
+        }
+
+        .cta-band h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .cta-band p {
+            font-size: 15px;
+            color: var(--ink-soft);
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            padding: 13px 26px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent-pink);
+        }
+
+        footer {
+            padding: 50px 0 36px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+            border-top: 1px solid var(--line);
+            padding-top: 36px;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+
+        .footer-note {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            max-width: 380px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 26px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        @media (max-width:900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width:600px) {
+            .page-head h1 {
+                font-size: 28px;
+            }
+
+            .footer-grid {
+                flex-direction: column;
+            }
+
+            .creator-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo"><span class="dot"></span>AI Tools Hub</a>
+            <div class="nav-links">
+                <a href="what-is-ai.html">What is AI?</a>
+                <a href="directory.html">Tools Directory</a>
+                <a href="guide.html">Which Tool Should I Use?</a>
+                <a href="About.html" class="active">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-head">
+        <div class="wrap">
+            <div class="breadcrumb"><a href="index.html">Home</a> / About</div>
+            <h1>Why this site exists.</h1>
+            <p>A short word on the project, and the student behind it.</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="wrap">
+
+            <h2>The problem</h2>
+            <p>Most people now know "AI" means more than just one chatbot — but figuring out which of the dozens of
+                available
+                tools actually fits a specific task is still confusing, especially for students who don't have money to
+                spend
+                testing paid subscriptions one by one. AI Tools Hub exists to make that decision easier: plain-language
+                explanations, honest free-vs-paid labelling, and a direct path from "I need to do X" to "here's the tool
+                for
+                that."</p>
+
+            <h2>What this site is built on</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="label">Free-first</div>
+                    <div class="desc">Every tool is clearly labelled, so a student on zero budget can filter for what
+                        costs
+                        nothing.</div>
+                </div>
+                <div class="value-card">
+                    <div class="label">Task-based</div>
+                    <div class="desc">Instead of just listing tools, the site answers "which tool should I use for X?"
+                        directly.
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="label">Beginner-first</div>
+                    <div class="desc">No jargon without an explanation first — built for someone trying AI for the very
+                        first
+                        time.</div>
+                </div>
+                <div class="value-card">
+                    <div class="label">Honest</div>
+                    <div class="desc">Pricing and features change often. This site aims to stay accurate rather than
+                        oversell any
+                        tool.</div>
+                </div>
+            </div>
+
+            <h2>About the creator</h2>
+            <div class="creator-card">
+                <div class="creator-avatar">A</div>
+                <div>
+                    <h3>Anushka</h3>
+                    <p>Student and creator of AI Tools Hub, built as an internship project. The idea came from
+                        personally
+                        discovering — late, and by accident — that tools like Claude and Gemini existed beyond ChatGPT,
+                        and wanting
+                        to save other students that same confusion.</p>
+                </div>
+            </div>
+
+            <div class="cta-band">
+                <h3>Ready to find your tool?</h3>
+                <p>Browse the full directory, or jump straight to a task-based recommendation.</p>
+                <a href="directory.html" class="cta-btn">Browse the directory →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="margin-bottom:10px;"><span class="dot"></span>AI Tools Hub</div>
+                <p class="footer-note">An internship project built to help students and beginners find the right free AI
+                    tool
+                    for their task — without the jargon.</p>
+            </div>
+            <div class="footer-links">
+                <a href="what-is-ai.html">What is AI?</a>
+                <a href="directory.html">Directory</a>
+                <a href="guide.html">Guide</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

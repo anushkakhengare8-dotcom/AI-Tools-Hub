@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Tool Should I Use? — AI Tools Hub</title>
+    <Style>
+        :root {
+            --navy: #0A0E27;
+            --navy-deep: #040714;
+            --teal: #00F5FF;
+            --teal-deep: #00C9D4;
+            --paper: #F8F6FF;
+            --paper-warm: #F0EBFF;
+            --ink: #0D0D0D;
+            --ink-soft: #4A4A6A;
+            --coral: #FF5400;
+            --line: #E8E0FF;
+            --white: #FFFFFF;
+            --accent-pink: #FF006E;
+            --accent-yellow: #FFD60A;
+            --accent-lime: #B6FF00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fraunces', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .wrap {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(247, 245, 240, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: var(--navy);
+        }
+
+        .logo .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .nav-links a:hover {
+            color: var(--teal-deep);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-pink);
+            border-bottom: 2px solid var(--accent-pink);
+            padding-bottom: 2px;
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-pink);
+        }
+
+        .page-head {
+            padding: 60px 0 44px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0A0E27 0%, #2D0A4E 60%, #0A0E27 100%);
+            color: var(--white);
+        }
+
+        .page-head::before {
+            content: "";
+            position: absolute;
+            top: -140px;
+            right: -140px;
+            width: 440px;
+            height: 440px;
+            background: radial-gradient(circle, rgba(182, 255, 0, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-head .wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #9FB0D8;
+            margin-bottom: 14px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--teal);
+        }
+
+        .page-head h1 {
+            font-size: 38px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .page-head p {
+            font-size: 16px;
+            color: #C9CCE8;
+            max-width: 560px;
+        }
+
+        .guide {
+            padding: 52px 0 90px;
+        }
+
+        .task-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .task-row:hover {
+            border-color: var(--teal);
+            box-shadow: 0 16px 32px -16px rgba(0, 217, 255, 0.2);
+        }
+
+        .task-text {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .task-text .q {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+        }
+
+        .task-text h3 {
+            font-size: 19px;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .task-picks {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pick-link {
+            background: var(--white);
+            color: var(--navy);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 2px solid var(--line);
+            transition: .15s ease;
+        }
+
+        .pick-link:hover {
+            border-color: var(--teal-deep);
+            color: var(--teal-deep);
+            background: var(--paper-warm);
+        }
+
+        .free-tag {
+            font-size: 10px;
+            background: var(--paper-warm);
+            color: var(--teal-deep);
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        footer {
+            padding: 50px 0 36px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+            border-top: 1px solid var(--line);
+            padding-top: 36px;
+        }
+
+        .footer-note {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            max-width: 380px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 26px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        @media (max-width:900px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width:600px) {
+            .page-head h1 {
+                font-size: 28px;
+            }
+
+            .task-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-grid {
+                flex-direction: column;
+            }
+        }
+    </Style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo"><span class="dot"></span>AI Tools Hub</a>
+            <div class="nav-links">
+                <a href="what-is-ai.html">What is AI?</a>
+                <a href="directory.html">Tools Directory</a>
+                <a href="guide.html" class="active">Which Tool Should I Use?</a>
+                <a href="About.html">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-head">
+        <div class="wrap">
+            <div class="breadcrumb"><a href="index.html">Home</a> / Which Tool Should I Use?</div>
+            <h1>Tell us the task. We'll point you to the tool.</h1>
+            <p>No more guessing — find your task below and click straight through to the right tool in the directory.
+            </p>
+        </div>
+    </section>
+
+    <section class="guide">
+        <div class="wrap">
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Writing</span>
+                    <h3>I need to write or improve an essay</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=claude" class="pick-link">Claude <span class="free-tag">FREE</span></a>
+                    <a href="directory.html?tool=chatgpt" class="pick-link">ChatGPT <span
+                            class="free-tag">FREE</span></a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Research</span>
+                    <h3>I need to summarise lecture notes or a PDF</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=notebooklm" class="pick-link">NotebookLM <span
+                            class="free-tag">FREE</span></a>
+                    <a href="directory.html?tool=chatpdf" class="pick-link">ChatPDF</a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Research</span>
+                    <h3>I need real sources for a research paper</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=perplexity" class="pick-link">Perplexity</a>
+                    <a href="directory.html?tool=consensus" class="pick-link">Consensus</a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Study</span>
+                    <h3>I need to revise for an exam</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=quizlet" class="pick-link">Quizlet AI <span
+                            class="free-tag">FREE</span></a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Building</span>
+                    <h3>I need to build a website without coding</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=gamma" class="pick-link">Gamma</a>
+                    <a href="directory.html?tool=wix" class="pick-link">Wix AI</a>
+                    <a href="directory.html?tool=lovable" class="pick-link">Lovable</a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Coding</span>
+                    <h3>I need help understanding or fixing code</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=claude-code" class="pick-link">Claude</a>
+                    <a href="directory.html?tool=copilot-code" class="pick-link">GitHub Copilot</a>
+                    <a href="directory.html?tool=replit" class="pick-link">Replit AI</a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Design</span>
+                    <h3>I need to make a presentation or poster</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=canva" class="pick-link">Canva AI <span
+                            class="free-tag">FREE</span></a>
+                    <a href="directory.html?tool=gamma-design" class="pick-link">Gamma</a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Writing</span>
+                    <h3>I need to check my grammar and tone</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=grammarly" class="pick-link">Grammarly</a>
+                    <a href="directory.html?tool=hemingway" class="pick-link">Hemingway Editor <span
+                            class="free-tag">FREE</span></a>
+                </div>
+            </div>
+
+            <div class="task-row">
+                <div class="task-text"><span class="q">Everyday</span>
+                    <h3>I just have a quick general question</h3>
+                </div>
+                <div class="task-picks">
+                    <a href="directory.html?tool=meta-ai" class="pick-link">Meta AI <span
+                            class="free-tag">FREE</span></a>
+                    <a href="directory.html?tool=gemini" class="pick-link">Gemini</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="margin-bottom:10px;"><span class="dot"></span>AI Tools Hub</div>
+                    <p class="footer-note">An internship project built to help students and beginners find the right
+                        free AI tool
+                        for their task — without the jargon.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="what-is-ai.html">What is AI?</a>
+                    <a href="directory.html">Directory</a>
+                    <a href="guide.html">Guide</a>
+                    <a href="about.html">About</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

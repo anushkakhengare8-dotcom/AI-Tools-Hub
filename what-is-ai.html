@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What ia AI? - AI Tools Hub</title>
+    <style>
+        :root {
+            --navy: #0A0E27;
+            --navy-deep: #040714;
+            --teal: #00F5FF;
+            --teal-deep: #00C9D4;
+            --paper: #F8F6FF;
+            --paper-warm: #F0EBFF;
+            --ink: #0D0D0D;
+            --ink-soft: #4A4A6A;
+            --coral: #FF5400;
+            --line: #E8E0FF;
+            --white: #FFFFFF;
+            --accent-pink: #FF006E;
+            --accent-yellow: #FFD60A;
+            --accent-lime: #B6FF00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Fraunces', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .wrap {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(247, 245, 240, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: var(--navy);
+        }
+
+        .logo .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--coral);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .nav-links a:hover {
+            color: var(--teal-deep);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-pink);
+            border-bottom: 2px solid var(--accent-pink);
+            padding-bottom: 2px;
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-pink);
+        }
+
+        .page-head {
+            padding: 64px 0 48px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0A0E27 0%, #2D0A4E 60%, #0A0E27 100%);
+            color: var(--white);
+        }
+
+        .page-head::before {
+            content: "";
+            position: absolute;
+            top: -140px;
+            right: -160px;
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.32) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-head .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 880px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #9FB0D8;
+            margin-bottom: 14px;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--teal);
+        }
+
+        .page-head h1 {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .page-head p {
+            font-size: 17px;
+            color: #C9CCE8;
+        }
+
+        .content {
+            padding: 56px 0 90px;
+        }
+
+        .content h2 {
+            font-size: 26px;
+            color: var(--navy);
+            font-weight: 600;
+            margin: 48px 0 16px;
+        }
+
+        .content h2:first-child {
+            margin-top: 0;
+        }
+
+        .content p {
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 16px;
+            max-width: 720px;
+        }
+
+        .lead {
+            font-size: 18px;
+            color: var(--ink-soft);
+            margin-bottom: 0;
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .gloss-card {
+            background: var(--white);
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .gloss-card:hover {
+            border-color: var(--teal);
+        }
+
+        .gloss-card .term {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            color: var(--accent-pink);
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .gloss-card .def {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+        }
+
+        .timeline {
+            margin-top: 24px;
+            border-left: 3px solid var(--teal);
+            padding-left: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tl-item {
+            position: relative;
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: -37px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-pink);
+            box-shadow: 0 0 0 4px rgba(255, 0, 110, 0.15);
+        }
+
+        .tl-item .yr {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .tl-item .desc {
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        .cta-band {
+            background: var(--white);
+            border: 2px solid var(--teal);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 56px;
+            text-align: center;
+        }
+
+        .cta-band h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .cta-band p {
+            font-size: 15px;
+            color: var(--ink-soft);
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent-pink);
+            color: var(--white);
+            padding: 13px 26px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .cta-btn:hover {
+            background: var(--navy);
+        }
+
+        footer {
+            padding: 50px 0 36px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+            border-top: 1px solid var(--line);
+            padding-top: 36px;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding-left: 28px;
+            padding-right: 28px;
+        }
+
+        .footer-note {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            max-width: 380px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 26px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        @media (max-width:900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .glossary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width:600px) {
+            .page-head h1 {
+                font-size: 28px;
+            }
+
+            .footer-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo"><span class="dot"></span>AI Tools Hub</a>
+            <div class="nav-links">
+                <a href="what-is-ai.html" class="active">What is AI?</a>
+                <a href="directory.html">Tools Directory</a>
+                <a href="guide.html">Which Tool Should I Use?</a>
+                <a href="About.html">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-head">
+        <div class="wrap">
+            <div class="breadcrumb"><a href="index.html">Home</a> / What is AI?</div>
+            <h1>AI isn't one thing. It's a toolbox.</h1>
+            <p class="lead">No jargon, no assumed knowledge — just a plain-language starting point before you dive into
+                the
+                tools.</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="wrap">
+
+            <h2>So, what actually is "AI"?</h2>
+            <p>"AI" stands for Artificial Intelligence — software trained on huge amounts of text, images, or code so it
+                can
+                recognise patterns and generate new things that fit those patterns. When you type a question into
+                ChatGPT or
+                Claude, you're not talking to something that "thinks" the way a person does — you're talking to a model
+                that's
+                very good at predicting what a helpful, relevant answer looks like, based on everything it learned
+                during
+                training.</p>
+            <p>That's it. There's no single "AI" — there are many different models and tools, each trained slightly
+                differently, which is exactly why ChatGPT, Claude, and Gemini can give different answers to the same
+                question.
+            </p>
+
+            <h2>Why are there so many tools?</h2>
+            <p>Most AI tools are built on top of a small number of underlying models, then wrapped in an interface
+                designed
+                for a specific job. A chatbot, a website builder, and a slide-deck generator might all be using a
+                similar
+                underlying model — the difference is what's built around it. That's why this site sorts tools by task
+                instead of
+                just listing names: the "best" tool is really the one whose interface fits what you're trying to do.</p>
+
+            <h2>A few terms you'll keep seeing</h2>
+            <div class="glossary-grid">
+                <div class="gloss-card">
+                    <div class="term">Prompt</div>
+                    <div class="def">The instruction you type to tell an AI tool what you want. Better prompts usually
+                        get better
+                        results.</div>
+                </div>
+                <div class="gloss-card">
+                    <div class="term">Model</div>
+                    <div class="def">The underlying "engine" doing the thinking — e.g. GPT, Claude, Gemini are all
+                        different
+                        models.</div>
+                </div>
+                <div class="gloss-card">
+                    <div class="term">Freemium</div>
+                    <div class="def">Free to use, with optional paid upgrades for more features, speed, or usage limits.
+                    </div>
+                </div>
+                <div class="gloss-card">
+                    <div class="term">Hallucination</div>
+                    <div class="def">When an AI tool confidently states something that's simply wrong. Always
+                        double-check facts
+                        that matter.</div>
+                </div>
+                <div class="gloss-card">
+                    <div class="term">Token</div>
+                    <div class="def">A small chunk of text (roughly part of a word) that AI models process — this is how
+                        usage
+                        limits are often measured.</div>
+                </div>
+                <div class="gloss-card">
+                    <div class="term">Generative AI</div>
+                    <div class="def">AI that creates new content — text, images, code, or video — rather than just
+                        analysing
+                        existing data.</div>
+                </div>
+            </div>
+
+            <h2>How we got here, quickly</h2>
+            <div class="timeline">
+                <div class="tl-item">
+                    <div class="yr">2012 – 2017</div>
+                    <div class="desc">Deep learning starts beating older methods at recognising images and language
+                        patterns.
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="yr">2022</div>
+                    <div class="desc">ChatGPT launches and brings conversational AI to a mainstream, non-technical
+                        audience for
+                        the first time.</div>
+                </div>
+                <div class="tl-item">
+                    <div class="yr">2023 – 2024</div>
+                    <div class="desc">Claude, Gemini, and dozens of task-specific tools (writing, coding, design) launch
+                        and
+                        compete.</div>
+                </div>
+                <div class="tl-item">
+                    <div class="yr">2025 – 2026</div>
+                    <div class="desc">AI tools become genuinely useful for everyday student tasks — not just novelty
+                        chat, but
+                        real research, writing, and building help.</div>
+                </div>
+            </div>
+
+            <div class="cta-band">
+                <h3>Ready to find a tool for your task?</h3>
+                <p>Use the directory to browse by category, or take the quick guide to get a direct recommendation.</p>
+                <a href="guide.html" class="cta-btn">Which tool should I use? →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="margin-bottom:10px;"><span class="dot"></span>AI Tools Hub</div>
+                <p class="footer-note">An internship project built to help students and beginners find the right free AI
+                    tool
+                    for their task — without the jargon.</p>
+            </div>
+            <div class="footer-links">
+                <a href="what-is-ai.html">What is AI?</a>
+                <a href="Directory.html">Directory</a>
+                <a href="guide.html">Guide</a>
+                <a href="About.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
